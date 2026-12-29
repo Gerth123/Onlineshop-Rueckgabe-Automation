@@ -11,7 +11,7 @@ Spring nicht zurück und „verbessere" die Notizen. Fehler und Lücken gehören
 
 ---
 
-**Fall:** `...`
+**Fall:** `Rückgabe im Online-Shop (Kursfall · Gespräch (G)1 = Kundin · G2 = Kundenservice · G3 = Lager · G4 = Inhaberin)`
 
 **Der Fall in 3–5 Sätzen**
 
@@ -38,7 +38,47 @@ _Schreibe die Sätze nach den Rohnotizen oder zum Schluss, erst dann weißt du, 
 
 - Meine Rohnotizen:
 
-1. ...
+1. [G1] Die Kundin trägt im Rückgabe-Formular im Shop die Bestellnummer ein, wählt den Artikel aus und schreibt den Grund dazu. (Freitext)
+2. [G1] Danach kommt per Mail ein Etikett. Sie klebt es aufs Paket und bringt es zur Post.
+3. [G1] Dann wartet sie, bis das Geld wieder auf dem Konto ist. „Meistens ging das schnell." (Wartezustand)
+4. [G1] Einmal hatte sie sich bei der Bestellnummer vertippt. Es kam eine Rückfrage, und weiter ging es erst nach ihrer Antwort. (Wartezustand)
+5. [G1] Frist: „Dreißig Tage, steht auf der Seite. Ab wann, habe ich mir nie angeschaut." (gesagt)
+6. [G2] Die Rückgaben stehen im Shopsystem in einer Liste.
+7. [G2] Der Kundenservice liest zuerst den Grund. (Freitext)
+8. [G2] Ist etwas kaputt angekommen, ist es keine Rückgabe, sondern eine Reklamation. Sie geht an die Inhaberin, „das läuft anders". `unklar`: Wie läuft sie weiter? → Inhaberin
+9. [G2] Sonst sucht der Kundenservice die Bestellung und schaut aufs Lieferdatum.
+10. [G2] Ist das Lieferdatum höchstens 30 Tage her, erstellt er beim Paketdienst ein Etikett und schickt es der Kundin. **Widerspruch zu Nr. 30.**
+11. [G2] Ist es länger her, fragt er die Inhaberin.
+12. [G2] Passt die Bestellnummer zu keiner Bestellung, schreibt er nach. Die Rückgabe liegt, bis eine Antwort kommt. (Wartezustand) `unklar`: Was passiert, wenn keine Antwort kommt? → Kundenservice
+13. [G2] Das ist „ungefähr jede zehnte". (geschätzt) → etwa 8 im Monat (gerechnet: 80 ÷ 10)
+14. [G2] Es sind „rund 80 im Monat, im Januar mehr". (gesagt) `unklar`: Wie viele im Januar? → Kundenservice
+15. [G2] Eine Anmeldung dauert 5 min. (gesagt)
+16. [G2] Eine Rückfrage dauert noch mal 5 min. (gesagt)
+17. [G2] Meldet das Lager, dass ein Paket da ist, klickt der Kundenservice im Shopsystem auf „Erstatten" und schreibt der Kundin.
+18. [G2] Das dauert noch mal 2 min. (gesagt)
+19. [G2] „Etwa jedes zehnte Etikett wird nie benutzt." (geschätzt) Die Rückgabe bleibt dann offen. (Wartezustand)
+20. [G2] Freitags geht er die Liste durch und schließt solche Rückgaben irgendwann von Hand. „Wann genau, dafür gibt es keine Regel." `unklar`: Nach welcher Frist? → Kundenservice, Inhaberin
+21. [G2] Vertretung: „Wir sind zu zweit im Service, aber die Rückgaben mache nur ich." Im Urlaub bleiben sie liegen. (Wartezustand)
+22. [G3] Das Lager packt aus und schaut, ob alles drin ist und unbenutzt.
+23. [G3] Dann kommt die Ware zurück ins Regal, und das Lager bucht sie im Shopsystem als eingegangen. Daran sieht der Service, dass er erstatten kann.
+24. [G3] Es sind „60 bis 70 Pakete im Monat". (gesagt)
+25. [G3] Ein Paket dauert 4 min, „wenn nichts ist". (gesagt)
+26. [G3] Kommt etwas benutzt oder beschädigt zurück, legt das Lager es zur Seite und sagt dem Service Bescheid.
+27. [G3] „Was dann passiert, weiß ich nicht genau." G2 sagt dazu nichts. `unklar` → Kundenservice
+28. [G3] „Das kommt aber selten vor." Menge: `unklar` → Lager
+29. [G4] Eine Rückgabe landet bei der Inhaberin, „wenn die 30 Tage um sind".
+30. [G4] „Dreißig Tage ab Bestellung, so steht es auch auf der Seite." (gesagt) **Widerspruch zu Nr. 10:** G2 zählt ab Lieferdatum. `unklar`: Was gilt? → Inhaberin
+31. [G4] Sie entscheidet über Kulanz: „Meistens sage ich ja, wenn es nicht viel zu spät ist." `unklar`: Ab wann ist es viel zu spät? → Inhaberin
+32. [G4] Dafür liest sie den Grund und schaut, ob die Kundin schon öfter bestellt hat. (Freitext)
+33. [G4] „Vielleicht zehn im Monat." (geschätzt)
+34. [G4] Ein Fall dauert „zwei, drei Minuten". (geschätzt)
+35. [G4] Bei Nein schreibt sie dem Service einen Satz, warum, und er schreibt es der Kundin. (Freitext)
+36. [G4] „Kulanz entscheide nur ich."
+37. [G4] Der Freelancer betreut den Shop und schätzt etwa 60 h für die Einrichtung. (geschätzt vom Freelancer)
+38. [G4] Danach fallen 20 h im Jahr an, „weil sich immer etwas ändert: der Paketdienst, das Formular, die Regeln". (geschätzt vom Freelancer)
+39. [nicht gefragt] Haben Shopsystem und Paketdienst eine Schnittstelle (API), und gibt es Zugang und eine Testumgebung? → Freelancer
+40. [nicht gefragt] Was passiert nach einem Ja der Inhaberin: Schickt der Service dann das Etikett? → Kundenservice, Inhaberin
+41. [nicht gefragt] Was passiert, wenn der Kundenservice krank ist, und wer vertritt Lager und Inhaberin? → Kundenservice, Lager, Inhaberin
 
 ---
 
