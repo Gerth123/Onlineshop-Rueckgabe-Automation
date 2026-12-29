@@ -116,18 +116,18 @@ _Wechselt in einer Zeile rechts die Arbeit den Besitzer (eine andere Rolle macht
 
 | Frage                                                                                                                                                                    | Antwort | Quelle / Annahme |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------- | ---------------- |
-| **Ergebnisarten:** Wie viele verschiedene Ausgänge gibt es, inkl. Nein-Wege und Übergaben an einen anderen Ablauf?                                                       |         |                  |
-| **Freitext:** Wo muss ein Mensch Text lesen oder schreiben?                                                                                                              |         |                  |
-| **System:** Welches System ist beteiligt? Hat es eine Schnittstelle (API), bekommst du Zugang, und darfst du dort testen?                                                |         |                  |
-| **Beteiligte:** Wer setzt die Regeln und darf sie ändern (Owner)? Wer bekommt das Ergebnis (Receiver)? Wer liefert den Input (Supplier)? Eine Person kann mehreres sein. |         |                  |
-| **Daten:** Welche Daten und Dokumente laufen durch den Prozess (Formularfelder, Belege, Nummern)? Wo entstehen sie, wer braucht sie?                                     |         |                  |
+| **Ergebnisarten:** Wie viele verschiedene Ausgänge gibt es, inkl. Nein-Wege und Übergaben an einen anderen Ablauf? | Fünf Ausgänge: Geld erstattet (Normalfall) · nach Kulanz zurückgenommen und erstattet · abgelehnt mit Begründung (Nein-Weg) · als Reklamation an die Inhaberin (Übergabe an einen anderen Ablauf) · ohne Paket von Hand geschlossen (Ende von Fehler 2). Was mit benutzter oder beschädigter Ware passiert: `unklar`. | G2, G3, G4 · Annahme: Nach einem Ja zur Kulanz läuft es weiter wie im Normalfall (Nr. 40) |
+| **Freitext:** Wo muss ein Mensch Text lesen oder schreiben? | Kundin schreibt den Grund ins Formular · Kundenservice liest den Grund, schreibt Rückfragen und Nachrichten an die Kundin · Inhaberin liest den Grund und schreibt bei Nein einen Satz, warum. Das Lager sagt bei benutzter oder beschädigter Ware Bescheid, ob schriftlich: `unklar`. | G1, G2, G3, G4 |
+| **System:** Welches System ist beteiligt? Hat es eine Schnittstelle (API), bekommst du Zugang, und darfst du dort testen? | Shopsystem (Rückgabe-Formular, Liste, Buchung, „Erstatten") · Paketdienst (Etikett) · Mail. API: `unklar` · Zugang: `unklar` · Testumgebung: `unklar`. | G1, G2, G3 · Schnittstellen nicht gefragt (Nr. 39) |
+| **Beteiligte:** Wer setzt die Regeln und darf sie ändern (Owner)? Wer bekommt das Ergebnis (Receiver)? Wer liefert den Input (Supplier)? Eine Person kann mehreres sein. | Owner: Inhaberin (Kulanz, Frist) · Receiver: Kundin (Geld oder Begründung) · Supplier: Kundin (Formular und Ware), Paketdienst (Etikett) | G1, G2, G4 · Kulanz: gesagt, Frist: Annahme |
+| **Daten:** Welche Daten und Dokumente laufen durch den Prozess (Formularfelder, Belege, Nummern)? Wo entstehen sie, wer braucht sie? | Bestellnummer, Artikel, Grund: gibt die Kundin im Formular ein, braucht der Kundenservice zur Prüfung · Lieferdatum: schaut der Kundenservice nach, wo es steht: `unklar` · Etikett: entsteht beim Paketdienst, braucht die Kundin · Buchung „eingegangen": macht das Lager im Shopsystem, braucht der Kundenservice zum Erstatten · Bisherige Bestellungen: braucht die Inhaberin für die Kulanz · Begründung bei Nein: schreibt die Inhaberin, braucht die Kundin | G1, G2, G3, G4 |
 
 **Fehlerpfade**
 
 | Fehler   | was fehlt oder geht schief | was passiert dann | aus Gespräch |
 | -------- | -------------------------- | ----------------- | ------------ |
-| Fehler 1 |                            |                   |              |
-| Fehler 2 |                            |                   |              |
+| Fehler 1 | Bestellnummer passt zu keiner Bestellung (etwa 8 im Monat) | Kundenservice schreibt der Kundin, die Rückgabe liegt, bis sie antwortet. Danach neu prüfen (Schleife). Was ohne Antwort passiert: `unklar` | G1, G2 |
+| Fehler 2 | Etikett wird nie benutzt, es kommt kein Paket (etwa jedes zehnte Etikett) | Rückgabe bleibt offen. Kundenservice geht freitags die Liste durch und schließt sie irgendwann von Hand. Nach welcher Frist: `unklar` | G2 |
 
 _Nein-Weg und Fehlerpfad sind nicht dasselbe. Eine Ablehnung ist ein vorgesehenes Ergebnis. Ein Fehlerpfad entsteht, wenn etwas schiefgeht._
 
@@ -139,22 +139,26 @@ _Nein-Weg und Fehlerpfad sind nicht dasselbe. Eine Ablehnung ist ein vorgesehene
 
 | Rolle | Durchläufe / Monat | Minuten je Durchlauf | Herkunft (gesagt / geschätzt / gerechnet) | automatisierbar % |
 | ----- | ------------------ | -------------------- | ----------------------------------------- | ----------------- |
-|       |                    |                      |                                           |                   |
+| Kundenservice: Anmeldung prüfen, Etikett schicken | 80 | 5 | Menge und Zeit gesagt (G2) | 80 % (eigene Schätzung: Prüfung und Etikett laufen automatisch, der Service liest vor dem Senden drüber) |
+| Kundenservice: Rückfrage zur Bestellnummer | 8 | 5 | Menge gerechnet: 80 ÷ 10, „ungefähr jede zehnte" (G2) · Zeit gesagt (G2) | 80 % (eigene Schätzung: Antwort ist vorbereitet, der Service liest drüber und sendet) |
+| Kundenservice: Erstatten und Kundin anschreiben | 65 | 2 | Menge gerechnet: Mitte aus 60 bis 70 Paketen (G3) · Zeit gesagt (G2) | 75 % (eigene Schätzung: 1,5 von 2 min, der Rest ist Kontrolle) |
+| Lager: auspacken, prüfen, einbuchen | 65 | 4 | Menge gerechnet: Mitte aus 60 bis 70 (G3) · Zeit gesagt (G3) | 0 % (Handarbeit) |
+| Inhaberin: Kulanz entscheiden | 10 | 2,5 | Menge geschätzt (G4) · Zeit gerechnet: Mitte aus 2 bis 3 min (G4) | 0 % (Urteil) |
 
 _Urteile zählen 0 %. Rückfragen und Sonderwege rechnest du als eigene Zeile, mit eigenem Anteil._
 _automatisierbar %: Welcher Anteil der Minuten könnte ohne Menschen laufen? Schätz und schreib eine kurze Begründung dazu, oder nimm die Kursvorgabe._
 _Gleich die Mengen zwischen den Rollen ab: Passt, was bei der einen Rolle reingeht, zu dem, was bei der nächsten ankommt?_
 
-**Bau / Wartung:** Bau `_` h einmalig · Wartung `_` h jedes Jahr _(Kursvorgabe oder eigene Schätzung mit Begründung)_
+**Bau / Wartung:** Bau `60` h einmalig · Wartung `20` h jedes Jahr _(G4, geschätzt vom Freelancer)_
 
 **Rechnung**
 
 ```
-manuell      = Summe (Durchläufe/Monat × 12 × Minuten ÷ 60)  = ___ h/Jahr
-einsparbar   = Summe (manuell je Rolle × automatisierbar %)  = ___ h/Jahr
-Jahr 1       = einsparbar − Bau − Wartung                    = ___ h
-ab Jahr 2    = einsparbar − Wartung                          = ___ h/Jahr
-Amortisation = Bau ÷ ((einsparbar − Wartung) ÷ 12)           = ___ Monate
+manuell      = 80 × 5 + 8 × 5 + 65 × 2 + 65 × 4 + 10 × 2,5 = 855 min/Monat × 12 ÷ 60  = 171 h/Jahr
+einsparbar   = 80 % von 400 + 80 % von 40 + 75 % von 130 = 449,5 min/Monat × 12 ÷ 60  ≈ 90 h/Jahr
+Jahr 1       = 90 − 60 − 20                                                          = +10 h
+ab Jahr 2    = 90 − 20                                                               = +70 h/Jahr
+Amortisation = 60 ÷ (70 ÷ 12)                                                        ≈ 10 Monate
 ```
 
 **Die drei Regeln**
@@ -163,15 +167,15 @@ _Alle drei Fragen sind so gestellt, dass „Ja" für die Automatisierung spricht
 
 | Regel      | Frage                                                                   | bei diesem Fall |
 | ---------- | ----------------------------------------------------------------------- | --------------- |
-| 1. Aufwand | Rechnet sich der Bau? (siehe Rechnung)                                  |                 |
-| 2. Reife   | Läuft der Prozess oft und immer gleich?                                 |                 |
-| 3. Risiko  | Ist der Ablauf vollständig bekannt, mit allen Zweigen und Fehlerpfaden? |                 |
+| 1. Aufwand | Rechnet sich der Bau? (siehe Rechnung)                                  | Ja: Jahr 1 +10 h, ab Jahr 2 +70 h/Jahr, Amortisation nach etwa 10 Monaten |
+| 2. Reife   | Läuft der Prozess oft und immer gleich?                                 | Ja: rund 80 Rückgaben im Monat (im Januar mehr), immer dieselben Prüfungen. Nur Kulanz und Reklamation laufen anders |
+| 3. Risiko  | Ist der Ablauf vollständig bekannt, mit allen Zweigen und Fehlerpfaden? | Nein: Die 30 Tage zählen bei G2 ab Lieferdatum, bei G4 ab Bestellung. Offen sind auch benutzte oder beschädigte Ware, die Schließfrist ohne Paket und die Schnittstellen |
 
-**Was beim Menschen bleibt:** Entscheidung · Kommunikation · Follow-up · Eskalation · Wartung
+**Was beim Menschen bleibt:** die Kulanz-Entscheidung und die Begründung bei Nein (Inhaberin) · Reklamationen (Inhaberin) · Auspacken und Prüfen der Ware (Lager) · Kontrolle der vorbereiteten Nachrichten vor dem Senden (Kundenservice) · Nachfassen, wenn keine Antwort oder kein Paket kommt (Kundenservice) · Wartung (Freelancer)
 
-- **Urteil:** Lohnt sich / Lohnt sich nicht / Lohnt sich nur, wenn …
+- **Urteil:** Lohnt sich, wenn Shopsystem und Paketdienst eine Schnittstelle haben und die offenen Regeln (Fristbeginn, Schließfrist, beschädigte Ware) geklärt sind. Dann hat sich der Bau nach etwa 10 Monaten bezahlt gemacht und spart ab dem zweiten Jahr rund 70 h im Jahr.
 
-- **Bus-Faktor:** Wer übernimmt, wenn diese Person morgen ausfällt?
+- **Bus-Faktor:** Niemand. Im Service sind sie zu zweit, aber die Rückgaben macht nur eine Person, im Urlaub bleiben sie liegen (G2). Vorschlag: Mit der Automatisierung und einer kurzen Checkliste könnte die zweite Person im Service übernehmen.
 
 ---
 
@@ -253,4 +257,5 @@ _Hier kommt hin, was unklar, widersprüchlich oder nicht gefragt ist, auch wenn 
 
 | Offene Frage / offener Punkt | Wo in der Mappe | Wen fragen? |
 | ---------------------------- | --------------- | ----------- |
-|                              |                 |             |
+| Prüft der Kundenservice, ob die Bestellnummer wirklich zur Kundin gehört? | Abschnitt 1, Zeile 2 | Kundenservice |
+| Nach welcher Frist wird eine Rückgabe ohne Paket geschlossen? Vorschlag: feste Frist einführen | Abschnitt 2, Fehler 2 | Kundenservice, Inhaberin |
