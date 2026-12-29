@@ -17,7 +17,11 @@ Spring nicht zurück und „verbessere" die Notizen. Fehler und Lücken gehören
 
 _Schreibe die Sätze nach den Rohnotizen oder zum Schluss, erst dann weißt du, was wichtig ist. Es ist der Verständnistest für dich und die Einleitung für alle, die die Mappe nicht kennen._
 
-- ...
+- In einem kleinen Online-Shop für Küchenzubehör melden Kundinnen rund 80 Rückgaben im Monat über ein Formular an.
+- Der Kundenservice prüft Grund, Bestellnummer und die 30-Tage-Frist und verschickt das Etikett, bei abgelaufener Frist entscheidet die Inhaberin über Kulanz.
+- Das Lager prüft die zurückgeschickte Ware und bucht sie ein, danach erstattet der Kundenservice das Geld.
+- Es hakt bei falschen Bestellnummern, bei Etiketten, die nie benutzt werden, und im Urlaub, weil nur eine Person die Rückgaben bearbeitet.
+- Eine Automatisierung lohnt sich nach etwa 10 Monaten, wenn es Schnittstellen gibt und die offenen Regeln geklärt sind, zum Beispiel ab wann die 30 Tage zählen.
 
 ---
 
@@ -183,18 +187,21 @@ _Alle drei Fragen sind so gestellt, dass „Ja" für die Automatisierung spricht
 
 _In echten Projekten zeichnest du nur, was du brauchst, meist reicht die Swimlane. In den Übungen sind oft mehrere Diagramme gefordert als weitere Übung._
 
-- Füge hier deine Diagramme als verlinkte Screenshots hinzu.
+![Flussdiagramm](flussdiagramm.png)
+![Swimlane mit System-Bahn](swimlane.png)
+![Entscheidungsbaum](entscheidungsbaum.png)
 
 **Rollen und Bahnen**
 
-- **Rollen:** mit Bahn: … · ohne Bahn: … _(jede Rolle aus den Gesprächen und jeder weitere Beteiligte, auch wer nicht befragt wurde)_
+- **Rollen:** mit Bahn: Kundin (G1) · Kundenservice (G2) · Lager (G3) · Inhaberin (G4) · Shopsystem (System-Bahn, ohne Person) · ohne Bahn: Paketdienst (liefert Etikett und Transport) · Freelancer (betreut den Shop, richtet die Automatisierung ein und wartet sie)
 
 _Ein Diagramm zeigt, was drin ist, nicht, was fehlt. Diese Zeile zeigt, ob jemand vergessen wurde._
 
 **Hinweise zu den Diagrammen**
 
-- **Mensch-Schritte markiert mit:** … · **welche:** … _(Mensch-Schritt heißt: Dieser Schritt bleibt auch nach der Automatisierung beim Menschen. Das zeigt keine Bahn, nur die Markierung.)_
-- **Wo die Fehlerpfade abgehen:** Fehler 1 … · Fehler 2 … _(Lernnachweis: hilft uns beim Bewerten der Screenshots)_
+- **Mensch-Schritte markiert mit:** 👤 · **welche:** Grund lesen (Kundenservice) · Rückgabe ohne Paket manuell schließen (Kundenservice) · Kulanz entscheiden, Ablehnung begründen, Reklamation übernehmen (Inhaberin) · Ware prüfen, einbuchen, beiseitelegen (Lager). Schritte der Kundin sind nicht markiert. Auch nicht markiert sind Schritte, die weitgehend automatisch laufen und bei denen der Kundenservice nur kurz kontrolliert oder nachfasst (siehe Abschnitt 3). _(Mensch-Schritt heißt: Dieser Schritt bleibt auch nach der Automatisierung beim Menschen. Das zeigt keine Bahn, nur die Markierung.)_
+- **Zeichen:** grün = Start · rot = Ende · graues Rechteck = Schritt · Raute = Entscheidung (E1 bis E4, siehe Abschnitt 5) · blaues Blatt = Datenobjekt · Pfeil über eine Bahngrenze = Übergabe · rot gestrichelt = Fehlerpfad · grau gestrichelt = unklar, siehe Abschnitt 6 · A im Kreis = weiter in der zweiten Zeile
+- **Wo die Fehlerpfade abgehen:** F1 „Bestellnummer falsch" geht im Flussdiagramm nach „Bestellung prüfen" ab und führt über „Kundin fragen" und „Antwort abwarten" zurück zu „Bestellung prüfen" · F2 „Paket fehlt" geht nach „Paket abwarten" ab und führt über „Rückgabe offen" und „Manuell schließen" zum Ende _(Lernnachweis: hilft uns beim Bewerten der Screenshots)_
 
 **Die sieben Primitive**
 
@@ -204,13 +211,13 @@ _Zu jedem steht, in welchem Diagramm und an welcher Stelle er vorkommt, oder das
 
 | Primitiv       | wo im Diagramm |
 | -------------- | -------------- |
-| Trigger        |                |
-| Schritt        |                |
-| Verzweigung    |                |
-| Schleife       |                |
-| Datenobjekt    |                |
-| Mensch-Schritt |                |
-| Fehlerpfad     |                |
+| Trigger | Flussdiagramm: Start „Formular abgeschickt" · Swimlane: erster Kasten „Formular abschicken" in der Bahn Kundin |
+| Schritt | alle Rechtecke, z. B. „Bestellung prüfen", „Etikett mailen", „Geld erstatten" |
+| Verzweigung | Flussdiagramm und Entscheidungsbaum: Rauten E1 bis E4 |
+| Schleife | Flussdiagramm: F1, „Antwort abwarten" führt zurück zu „Bestellung prüfen" |
+| Datenobjekt | Flussdiagramm: blaue Blätter „Formulardaten" und „Etikett" |
+| Mensch-Schritt | alle drei Diagramme: 👤, z. B. „Kulanz entscheiden" in der Bahn Inhaberin |
+| Fehlerpfad | Flussdiagramm: F1 „Bestellnummer falsch" und F2 „Paket fehlt", rot gestrichelt |
 
 **Standards: die vier Hauptfragen**
 
@@ -220,16 +227,17 @@ _Prüf bei jeder Frage, ob deine Mappe sie beantwortet. Schreib „beantwortet, 
 
 | Methode  | Hauptfrage                                   | was gemeint ist                                                              | bei diesem Fall |
 | -------- | -------------------------------------------- | ---------------------------------------------------------------------------- | --------------- |
-| Swimlane | Wer macht was in welcher Reihenfolge?        | die Methode aus dem Kurs: eine Bahn je Rolle, eigene Zeichen, keine Norm     |                 |
-| BPMN     | Was passiert im Geschäftsprozess?            | dasselbe in genormten Zeichen. Zeichnest du mit eigenen Zeichen: meist offen |                 |
-| DMN      | Wie entscheiden wir innerhalb des Prozesses? | Entscheidungsbaum, Entscheidungen in Abschnitt 5                             |                 |
-| UML      | Wie ist das System gebaut?                   | der technische Aufbau der Automatisierung. Solange nichts gebaut ist: offen  |                 |
+| Swimlane | Wer macht was in welcher Reihenfolge?        | die Methode aus dem Kurs: eine Bahn je Rolle, eigene Zeichen, keine Norm     | beantwortet, Abschnitt 4 (Blatt `swimlane.png`) |
+| BPMN     | Was passiert im Geschäftsprozess?            | dasselbe in genormten Zeichen. Zeichnest du mit eigenen Zeichen: meist offen | offen: Das Flussdiagramm zeigt den Ablauf, aber in eigenen Zeichen statt in BPMN |
+| DMN      | Wie entscheiden wir innerhalb des Prozesses? | Entscheidungsbaum, Entscheidungen in Abschnitt 5                             | beantwortet, Abschnitt 5 und Blatt `entscheidungsbaum.png` |
+| UML      | Wie ist das System gebaut?                   | der technische Aufbau der Automatisierung. Solange nichts gebaut ist: offen  | offen: Die Automatisierung ist noch nicht gebaut |
 
 ---
 
 ## 5 · Entscheidungen (Verzweigungen)
 
-- **Welche:** Entscheidung 1: Ist der Artikel kaputt angekommen? (ja / nein) · Entscheidung 2: Ist die 30-Tage-Frist eingehalten? (ja / nein) · Entscheidung 3: Gibt die Inhaberin Kulanz? (ja / nein) · Entscheidung 4: Ist die Ware vollständig und unbenutzt? (ja / nein)
+- **Welche:** Entscheidung 1: Ist der Artikel laut Grund kaputt bei der Kundin angekommen? (ja / nein) · Entscheidung 2: Ist die 30-Tage-Frist eingehalten? (ja / nein) · Entscheidung 3: Gibt die Inhaberin Kulanz? (ja / nein) · Entscheidung 4: Ist die Rücksendung vollständig und unbenutzt? (ja / nein)
+- **Kurzformen in den Diagrammen:** E1 „Kaputt geliefert?" · E2 „Frist eingehalten?" · E3 „Kulanz gewährt?" · E4 „Ware in Ordnung?"
 - **Wer entscheidet?** Entscheidung 1: Kundenservice liest den Grund (Freitext) → Mensch-Schritt, solange es im Formular kein festes Feld dafür gibt · Entscheidung 2: Regel → If · Entscheidung 3: Inhaberin → Mensch-Schritt, nicht automatisierbar · Entscheidung 4: Lager → Mensch-Schritt, nicht automatisierbar
 - **Hängen sie voneinander ab?** Ja. Entscheidung 2 gibt es nur, wenn Entscheidung 1 mit Nein beantwortet ist. Entscheidung 3 gibt es nur, wenn die Frist vorbei ist (Entscheidung 2 Nein). Entscheidung 4 gibt es nur, wenn ein Etikett verschickt wurde und das Paket ankommt.
 
@@ -272,7 +280,7 @@ _Hier kommt hin, was unklar, widersprüchlich oder nicht gefragt ist, auch wenn 
 | Was passiert, wenn die Kundin auf die Rückfrage nicht antwortet? | Abschnitt 2, Fehler 1 | Kundenservice |
 | Prüft der Kundenservice, ob die Bestellnummer wirklich zur Kundin gehört? | Abschnitt 1, Zeile 2 | Kundenservice |
 | Haben Shopsystem und Paketdienst eine API? Bekommen wir Zugang und eine Testumgebung? | Abschnitt 2, System | Freelancer |
-| Wie läuft eine Reklamation weiter? | Abschnitt 0, Nr. 8 | Inhaberin |
+| Wie läuft eine Reklamation weiter, und wer entscheidet darüber? Nur G2 sagt, dass sie an die Inhaberin geht, G4 erwähnt sie nicht | Abschnitt 0, Nr. 8 | Inhaberin |
 | Ab wann ist es für Kulanz „viel zu spät"? | Abschnitt 0, Nr. 31 | Inhaberin |
 | Schickt der Kundenservice nach einem Ja zur Kulanz einfach das Etikett? | Abschnitt 2, Ergebnisarten | Kundenservice, Inhaberin |
 | Wer übernimmt bei Krankheit, und wer vertritt Lager und Inhaberin? | Abschnitt 3, Bus-Faktor | Kundenservice, Lager, Inhaberin |
@@ -280,3 +288,4 @@ _Hier kommt hin, was unklar, widersprüchlich oder nicht gefragt ist, auch wenn 
 | Darf nur die Inhaberin die Frist ändern? | Abschnitt 2, Beteiligte | Inhaberin |
 | Wo steht das Lieferdatum? | Abschnitt 2, Daten | Kundenservice |
 | Sagt das Lager dem Service schriftlich oder mündlich Bescheid? | Abschnitt 2, Freitext | Lager |
+| Vorschlag: Kaputte Ware auch erst zurückschicken lassen und im Lager prüfen, statt sie nach dem Grund auszusortieren? | Abschnitt 5, Entscheidung 1 | Inhaberin |
