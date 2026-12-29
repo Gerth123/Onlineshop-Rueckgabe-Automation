@@ -229,25 +229,33 @@ _Prüf bei jeder Frage, ob deine Mappe sie beantwortet. Schreib „beantwortet, 
 
 ## 5 · Entscheidungen (Verzweigungen)
 
-- **Welche:** … _(jede Verzweigung, deren Antwort zu einer anderen Ergebnisart führt, als Frage mit allen möglichen Antworten, meist Ja/Nein, in der Reihenfolge des Ablaufs)_
-- **Wer entscheidet?** … _(Regel mit zwei Antworten → später If · Regel mit mehr Antworten → später Switch · Mensch → später Mensch-Schritt, nicht automatisierbar)_
-- **Hängen sie voneinander ab?** … _(Gibt es eine Entscheidung nur nach einer bestimmten Antwort auf eine andere? Beispiel: Den Manager fragt man nur, wenn der Betrag über der Grenze liegt.)_
+- **Welche:** Entscheidung 1: Ist der Artikel kaputt angekommen? (ja / nein) · Entscheidung 2: Ist die 30-Tage-Frist eingehalten? (ja / nein) · Entscheidung 3: Gibt die Inhaberin Kulanz? (ja / nein) · Entscheidung 4: Ist die Ware vollständig und unbenutzt? (ja / nein)
+- **Wer entscheidet?** Entscheidung 1: Kundenservice liest den Grund (Freitext) → Mensch-Schritt, solange es im Formular kein festes Feld dafür gibt · Entscheidung 2: Regel → If · Entscheidung 3: Inhaberin → Mensch-Schritt, nicht automatisierbar · Entscheidung 4: Lager → Mensch-Schritt, nicht automatisierbar
+- **Hängen sie voneinander ab?** Ja. Entscheidung 2 gibt es nur, wenn Entscheidung 1 mit Nein beantwortet ist. Entscheidung 3 gibt es nur, wenn die Frist vorbei ist (Entscheidung 2 Nein). Entscheidung 4 gibt es nur, wenn ein Etikett verschickt wurde und das Paket ankommt.
 
 _Nicht hierher gehören Prüfungen, bei denen ein Nein in einen Fehlerpfad führt (z. B. „Ist die Quittung dabei?"). Die stehen in Abschnitt 2 unter Fehlerpfade. In n8n wird auch daraus ein If-Node. Der Unterschied liegt darin, wohin der Nein-Zweig führt: zu einem Ergebnis (Entscheidung) oder in eine Schleife, Nachfrage oder Fehlermeldung (Fehlerpfad)._
 _Probe: Jeder Ausgang deiner Entscheidungen landet bei einer Ergebnisart aus Abschnitt 2._
+
+_Hier: Entscheidung 1 Ja → Reklamation · Entscheidung 3 Nein → abgelehnt mit Begründung · Entscheidung 4 Ja → erstattet, direkt oder nach Kulanz · Entscheidung 4 Nein → `unklar`, siehe Abschnitt 6. Die fünfte Ergebnisart „ohne Paket geschlossen" kommt aus Fehler 2, nicht aus einer Entscheidung._
 
 **Testfälle**
 
 _Jeder Pfad braucht mindestens einen Testfall, auch jeder Fehlerpfad. Grenzwerte kommen zusätzlich dazu._
 
-| Eingabe               | erwartetes Ergebnis |
-| --------------------- | ------------------- |
-| Normalfall …          |                     |
-| weitere Verzweigung … |                     |
-| Nein-Weg …            |                     |
-| Grenzwert …           |                     |
-| Fehler 1 …            |                     |
-| Fehler 2 …            |                     |
+| Eingabe | erwartetes Ergebnis |
+| ------- | ------------------- |
+| Normalfall: Bestellnummer stimmt, Grund „gefällt nicht", Lieferung vor 10 Tagen, Ware vollständig und unbenutzt | Etikett, danach erstattet |
+| weitere Verzweigung: Lieferung vor 35 Tagen, Inhaberin sagt Ja, Ware in Ordnung | nach Kulanz erstattet |
+| weitere Verzweigung: Grund „kaputt angekommen" | Reklamation, geht an die Inhaberin |
+| weitere Verzweigung: Lieferung vor 10 Tagen, Ware kommt benutzt zurück | `unklar`, erst nach Rückfrage beim Kundenservice festlegbar |
+| Nein-Weg: Lieferung vor 60 Tagen, Inhaberin sagt Nein | abgelehnt mit Begründung |
+| Grenzwert: Lieferung vor genau 30 Tagen | Etikett ohne Kulanz (G2 sagt „höchstens 30 Tage") |
+| Grenzwert: Lieferung vor 31 Tagen | geht an die Inhaberin |
+| Widerspruch: Bestellung vor 32 Tagen, Lieferung vor 29 Tagen | `unklar`: Nach G2 noch in der Frist, nach G4 nicht mehr |
+| Fehler 1: Bestellnummer passt zu keiner Bestellung | Rückfrage an die Kundin, Rückgabe wartet, nach der Antwort neu prüfen |
+| Fehler 2: Etikett verschickt, es kommt kein Paket | Rückgabe bleibt offen und wird irgendwann von Hand geschlossen, Frist `unklar` |
+
+_Die Testfälle zählen die Frist ab Lieferdatum, weil der Kundenservice heute so arbeitet (G2). Das ist eine Annahme, bis die Inhaberin den Widerspruch geklärt hat._
 
 ---
 
@@ -257,5 +265,17 @@ _Hier kommt hin, was unklar, widersprüchlich oder nicht gefragt ist, auch wenn 
 
 | Offene Frage / offener Punkt | Wo in der Mappe | Wen fragen? |
 | ---------------------------- | --------------- | ----------- |
-| Prüft der Kundenservice, ob die Bestellnummer wirklich zur Kundin gehört? | Abschnitt 1, Zeile 2 | Kundenservice |
+| Widerspruch: Zählen die 30 Tage ab Lieferdatum (G2) oder ab Bestellung (G4)? | Abschnitt 0, Nr. 10 und 30 | Inhaberin |
+| Was passiert mit benutzter oder beschädigter Ware, und wie oft kommt das vor? | Abschnitt 0, Nr. 26 bis 28 · Abschnitt 5, Entscheidung 4 | Kundenservice, Inhaberin, Lager |
 | Nach welcher Frist wird eine Rückgabe ohne Paket geschlossen? Vorschlag: feste Frist einführen | Abschnitt 2, Fehler 2 | Kundenservice, Inhaberin |
+| Was passiert, wenn die Kundin auf die Rückfrage nicht antwortet? | Abschnitt 2, Fehler 1 | Kundenservice |
+| Prüft der Kundenservice, ob die Bestellnummer wirklich zur Kundin gehört? | Abschnitt 1, Zeile 2 | Kundenservice |
+| Haben Shopsystem und Paketdienst eine API? Bekommen wir Zugang und eine Testumgebung? | Abschnitt 2, System | Freelancer |
+| Wie läuft eine Reklamation weiter? | Abschnitt 0, Nr. 8 | Inhaberin |
+| Ab wann ist es für Kulanz „viel zu spät"? | Abschnitt 0, Nr. 31 | Inhaberin |
+| Schickt der Kundenservice nach einem Ja zur Kulanz einfach das Etikett? | Abschnitt 2, Ergebnisarten | Kundenservice, Inhaberin |
+| Wer übernimmt bei Krankheit, und wer vertritt Lager und Inhaberin? | Abschnitt 3, Bus-Faktor | Kundenservice, Lager, Inhaberin |
+| Wie viele Rückgaben kommen im Januar? | Abschnitt 3, Basiszahlen | Kundenservice |
+| Darf nur die Inhaberin die Frist ändern? | Abschnitt 2, Beteiligte | Inhaberin |
+| Wo steht das Lieferdatum? | Abschnitt 2, Daten | Kundenservice |
+| Sagt das Lager dem Service schriftlich oder mündlich Bescheid? | Abschnitt 2, Freitext | Lager |
