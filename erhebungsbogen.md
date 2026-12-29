@@ -88,18 +88,25 @@ _Schreibe die Sätze nach den Rohnotizen oder zum Schluss, erst dann weißt du, 
 
 | Prozess-Ebene: Was passiert | Workflow-Ebene: Wer macht was wie |
 | --------------------------- | --------------------------------- |
-| 1. **Start:**               | 1. **Trigger:** … _(Familie: …)_  |
-|                             |                                   |
-|                             |                                   |
-| x. **Ende:**                |                                   |
-|                             |                                   |
+| 1. **Start:** Eine Rückgabe wird angemeldet | 1. **Trigger:** Kundin füllt das Rückgabe-Formular im Shop aus und schickt es ab _(Familie: jemand stößt an)_ |
+| 2. Die Anmeldung wird geprüft (Grund, Bestellung, Frist) | 2. Kundenservice prüft in der Liste im Shopsystem Grund, Bestellung und Lieferdatum `← Übergabe` |
+| 3. Ein Etikett wird bereitgestellt und die Ware zurückgeschickt | 3. Kaputt angekommen: Kundenservice gibt den Fall als Reklamation an die Inhaberin, dort eigener Ablauf `← Übergabe` |
+| 4. Die Ware wird geprüft und als eingegangen gebucht | 4. Bestellnummer passt zu keiner Bestellung: Kundenservice schreibt nach, die Rückgabe liegt, bis die Kundin antwortet `← Übergabe` |
+| 5. **Ende:** Das Geld wird erstattet, die Rückgabe wird abgelehnt, als Reklamation weitergegeben oder ohne Paket geschlossen | 5. Frist vorbei: Kundenservice fragt die Inhaberin, sie entscheidet über Kulanz `← Übergabe` |
+| | 6. Bei Nein: Inhaberin schreibt dem Kundenservice einen Satz, warum, und er schreibt es der Kundin `← Übergabe` |
+| | 7. Alles in Ordnung: Kundenservice erstellt beim Paketdienst ein Etikett und schickt es per Mail an die Kundin |
+| | 8. Kundin klebt das Etikett aufs Paket und bringt es zur Post `← Übergabe` |
+| | 9. Kein Paket kommt: Kundenservice geht freitags die Liste durch und schließt die Rückgabe irgendwann von Hand |
+| | 10. Lager packt aus, prüft die Ware, legt sie zurück ins Regal und bucht sie im Shopsystem als eingegangen `← Übergabe` |
+| | 11. Ware benutzt oder beschädigt: Lager legt sie zur Seite und sagt dem Kundenservice Bescheid, weiterer Weg `unklar` `← Übergabe` |
+| | 12. Kundenservice klickt im Shopsystem auf „Erstatten" und schreibt der Kundin `← Übergabe` |
 
 _Schreib beim Trigger die Familie dazu: etwas kommt an · die Uhr · jemand stößt an._
 _Wechselt in einer Zeile rechts die Arbeit den Besitzer (eine andere Rolle macht weiter), markier sie mit `← Übergabe`._
 
 | Prozess-Ebene | Workflow-Ebene | Differenz    |
 | ------------- | -------------- | ------------ |
-| `_` Schritte  | `_` Schritte   | `_` Schritte |
+| `5` Schritte  | `12` Schritte  | `7` Schritte |
 
 ---
 
