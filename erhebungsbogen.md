@@ -248,6 +248,7 @@ _Jeder Pfad braucht mindestens einen Testfall, auch jeder Fehlerpfad. Grenzwerte
 | weitere Verzweigung: Lieferung vor 35 Tagen, Inhaberin sagt Ja, Ware in Ordnung | nach Kulanz erstattet |
 | weitere Verzweigung: Grund „kaputt angekommen" | Reklamation, geht an die Inhaberin |
 | weitere Verzweigung: Lieferung vor 10 Tagen, Ware kommt benutzt zurück | `unklar`, erst nach Rückfrage beim Kundenservice festlegbar |
+| weitere Verzweigung: Lieferung vor 35 Tagen, Inhaberin sagt Ja, Ware kommt benutzt zurück | `unklar`, erst nach Rückfrage beim Kundenservice festlegbar |
 | Nein-Weg: Lieferung vor 60 Tagen, Inhaberin sagt Nein | abgelehnt mit Begründung |
 | Grenzwert: Lieferung vor genau 30 Tagen | Etikett ohne Kulanz (G2 sagt „höchstens 30 Tage") |
 | Grenzwert: Lieferung vor 31 Tagen | geht an die Inhaberin |
